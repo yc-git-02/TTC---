@@ -1,0 +1,680 @@
+@charset "UTF-8";
+
+/* =========================================
+   1. BASE (Biến & Reset)
+   ========================================= */
+@font-face {
+    font-family: 'Futura';
+    /* Tên bạn tự đặt để gọi sau này */
+    src: url('../fonts/Futura\ Medium.otf') format('otf');
+    /* Đường dẫn file */
+    /* Khai báo đây là kiểu đậm */
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* #news,
+#concept,
+#info,
+#mc,
+#special-guest
+#model,
+#brand,
+#sponser,
+#archives {
+  scroll-margin-top: 80px;
+} */
+
+#artist {
+    scroll-margin-top: 25vh;
+}
+
+:root {
+    /* --- Colors --- */
+    --c-text-main: #00146E;
+    --c-text-white: #FFFFFF;
+    --c-bg-body: #FFFFFF;
+
+    /* --- Fonts --- */
+    /* Bạn nhớ cài font Futura vào máy hoặc import nhé */
+    --f-en: 'Futura', sans-serif;
+    --f-jp: 'Sawarabi Gothic', sans-serif;
+
+    /* --- Font Sizes (Mobile Base) --- */
+    --fs-10: 10px;
+    --fs-12: 12px;
+    --fs-14: 14px;
+    --fs-16: 16px;
+    --fs-18: 18px;
+    --fs-20: 20px;
+    --fs-22: 22px;
+    --fs-24: 24px;
+    --fs-26: 26px;
+    --fs-28: 28px;
+    --fs-62: 62px;
+
+    /* --- Spacing --- */
+    --sp-padding-side: 16px;
+
+    /* Header height */
+    --head-height: 48px;
+}
+
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+body {
+    font-family: var(--f-jp);
+    font-size: var(--fs-12);
+    color: var(--c-text-main);
+    background-color: var(--c-bg-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    outline: none;
+}
+
+/* Utility Class */
+.u-font-futura {
+    font-family: var(--f-en);
+    font-weight: 700;
+}
+
+.u-uppercase {
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   PC STYLES (Màn hình >= 1280px)
+   ========================================= */
+@media screen and (min-width: 1280px) {
+
+
+    :root {
+        /* --- Font Sizes (Mobile Base) --- */
+        --fs-10: 16px;
+        --fs-12: 18px;
+        --fs-14: 18px;
+        --fs-16: 22px;
+        --fs-18: 26px;
+        --fs-20: 20px;
+        --fs-22: 62px;
+        --fs-24: 24px;
+        --fs-26: 26px;
+        --fs-28: 28px;
+
+        /* --- Spacing --- */
+        --sp-padding-side: 16px;
+
+        /* Header height */
+        --head-height: 88px;
+    }
+
+    .section {
+        padding-top: 160px;
+        padding-bottom: 160px;
+    }
+
+    /* 1. ẨN CÁC THÀNH PHẦN CỦA MOBILE */
+    .header__btn-open,
+    /* Nút mở Hamburger */
+    .nav__btn-close,
+    /* Nút đóng X */
+    .nav-bg-overlay {
+        /* Nền đen mờ */
+        display: none !important;
+    }
+
+    .header__bar {
+        height: var(--head-height);
+        padding: 0 204px;
+        gap: 20px;
+    }
+
+    .header__logo-small img {
+        height: 64px;
+        object-fit: contain;
+    }
+
+    /* 2. RESET NAV OVERLAY (Biến nó thành menu thường) */
+    .nav-overlay {
+        position: static;
+        /* Không còn fixed đè lên màn hình */
+        width: auto;
+        /* Chiều rộng tự động theo nội dung */
+        height: auto;
+        /* Chiều cao tự động */
+        background-color: transparent;
+        /* Nền trong suốt */
+        padding: 0;
+        /* Bỏ padding */
+
+        /* Hiển thị luôn (không cần class is-active) */
+        right: auto;
+        display: flex;
+        flex-direction: row;
+        /* Xếp ngang */
+        align-items: center;
+        /* Căn giữa dọc */
+        gap: 30px;
+        /* Khoảng cách giữa List và Insta */
+
+        /* Reset transform/transition của mobile */
+        transform: none;
+        transition: none;
+        opacity: 1;
+        /* Luôn hiện */
+        visibility: visible;
+        /* Luôn hiện */
+    }
+
+    /* 3. CHỈNH SỬA LIST MENU (Xếp ngang) */
+    .nav__list {
+        display: flex;
+        /* Flex row */
+        flex-direction: row;
+        /* Ngang */
+        align-items: center;
+        margin-top: 0;
+        /* Bỏ margin top của mobile */
+        gap: 48px;
+        /* Khoảng cách giữa các chữ */
+    }
+
+    /* Reset từng mục li */
+    .nav__item {
+        margin-bottom: 0;
+        /* Bỏ margin dưới */
+        padding-bottom: 0;
+        padding-right: 0;
+        border-bottom: none;
+        /* Bỏ gạch chân */
+        font-size: 16px;
+        /* Font size cho PC */
+    }
+
+    /* Reset text align */
+    .nav__item:not(:first-child) {
+        /* text-align: left; */
+        padding: unset;
+        margin-bottom: unset;
+        border-bottom: unset;
+    }
+
+    .nav__item:not(:first-child)>a {
+        color: var(--c-text-white);
+        font-size: var(--fs-28);
+    }
+
+    /* 4. CHỈNH NÚT TICKET RIÊNG CHO PC */
+    .nav__item:first-child {
+        margin-bottom: 0;
+    }
+
+    .nav__item:first-child>a {
+        /* Giữ nguyên kiểu nút nhưng chỉnh lại size cho hợp PC */
+        width: auto;
+        /* Không full width */
+        padding: 8px 24px;
+        /* Padding nhỏ hơn mobile chút */
+        font-size: 14px;
+        background-color: var(--c-text-main);
+        /* Nền xanh */
+        color: #FFF;
+        /* Chữ trắng */
+        border: 1px solid var(--c-text-main);
+        transition: 0.3s;
+    }
+
+    .nav__item:first-child>a:hover {
+        background-color: #FFF;
+        /* Hover đổi màu */
+        color: var(--c-text-main);
+    }
+
+    /* 5. INSTAGRAM ICON */
+    .nav__insta {
+        margin-top: 0;
+        /* Bỏ margin top */
+        width: 24px;
+        /* Kích thước icon trên PC */
+    }
+
+    .nav-overlay .nav__list>li:first-child {
+        display: none;
+    }
+
+    .nav-overlay .nav__insta {
+        display: none;
+    }
+
+    .hero {
+        margin-top: calc(var(--head-height) + 40px);
+    }
+
+    .hero__slider .swiper-wrapper .swiper-slide {
+        padding: 0 16px;
+    }
+
+    .hero__main-logo {
+        margin-top: -12vh;
+        width: 760px;
+    }
+
+    /* 1. Giới hạn chiều cao của khung Slider */
+    .hero__slider {
+        height: 650px;
+    }
+
+    /* 2. Ép Slide co lại theo nội dung ảnh */
+    .hero__slide {
+        width: auto !important;
+        /* Quan trọng: Slide sẽ co lại vừa bằng cái ảnh */
+        height: 100%;
+    }
+
+    /* 3. Ảnh: Cao 100% khung, Rộng tự động (để không bị méo/cắt) */
+    .hero__slide img {
+        height: 100%;
+        /* Cao bằng khung cha (.hero__slider) */
+        width: auto;
+        /* Rộng tự nhiên theo tỉ lệ */
+        max-width: none;
+        /* Đảm bảo ảnh không bị giới hạn bởi container */
+        object-fit: contain;
+        /* Hoặc cover nếu bạn chấp nhận cắt 1 chút xíu */
+    }
+
+    .hero__open-time {
+        padding-bottom: 40px;
+    }
+
+    .hero__cta {
+        gap: 32px;
+    }
+
+    .hero__cta-btn img {
+        margin: 0 auto;
+        width: 43%;
+    }
+
+    /* NEWS */
+
+    .news {
+        margin: 0 320px 0 300px;
+    }
+
+    .news .news__wrapper {
+        display: flex;
+        justify-content: start;
+        gap: 65px;
+    }
+
+    .news .section__title {
+        font-size: var(--fs-62);
+    }
+
+    .news .news__list {
+        width: 80%;
+    }
+
+    .news__list li {
+        line-height: 3;
+    }
+
+    .news__list li>a {
+        line-height: 2;
+    }
+
+    #news>button {
+        width: 100%;
+        text-align: right;
+        padding-top: 72px;
+    }
+
+    /* CONCEPT */
+    #concept {
+        background-image: url("../images/TTC_HP_concept_背景_PC.png");
+    }
+
+    .concept__wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 72px;
+    }
+
+    #concept .concept__block {
+        padding-top: unset;
+        text-align: start;
+        padding-bottom: 80px;
+    }
+
+    #concept .concept__block>p:first-child {
+        padding-bottom: 24px;
+    }
+
+    #concept>button {
+        text-align: center;
+        width: 100%;
+        padding-left: 5%;
+    }
+
+    #concept>button>a {
+        width: 336px;
+        display: inline-block;
+    }
+
+    #concept .u-sp-only {
+        display: none;
+    }
+
+    /* INFO */
+    .info .info__wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 128px;
+        padding: 72px 0 0 0;
+    }
+
+    .info .map-box {
+        min-width: 448px;
+    }
+
+    #info .map-box>iframe {
+        height: 42vh;
+    }
+
+    #info .info__list>li>h4 {
+        padding-bottom: 32px;
+    }
+
+    #info .info__list>li {
+        padding-bottom: 32px;
+    }
+
+    /* mc  */
+    .mc .guest-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 8px;
+        padding: 0;
+    }
+
+
+    /* ゲスト */
+    .cameOut__wrap {
+        background-image: url("../images/TTC_HP_GUEST_背景_PC.png");
+        padding-bottom: 160px;
+    }
+
+    .cameOut__wrap .guest-list {
+        display: flex;
+        justify-content: center;
+        gap: 64px;
+    }
+
+    .cameOut__wrap .guest-card {
+        width: 29%;
+        max-width: 512px;
+        min-width: 256px;
+    }
+
+    .cameOut__wrap .section__title {
+        margin-bottom: 40px;
+    }
+
+    .guest-card__name {
+        padding-bottom: 16px;
+    }
+
+    .guest-card__sns-list>li {
+        width: 32px;
+    }
+
+    .cameOut__wrap .section {
+        padding-bottom: 96px;
+    }
+
+    .special-guest .guest-card {
+        max-width: 512px;
+    }
+
+    #model .guest-list {
+        gap: 48px;
+    }
+
+    #model .guest-card {
+        max-width: 336px;
+    }
+
+    #brand,
+    #sponser {
+        padding-left: 408px;
+        padding-right: 408px;
+    }
+
+    .brand .brand__list {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    /* archive */
+    .archives .section__title {
+        margin-bottom: 40px;
+    }
+
+    .archives .archives__btn-block {
+        flex-direction: row;
+        padding-left: 205px;
+        padding-right: 205px;
+    }
+
+    .archives .archives__btn-block {
+        gap: 24px;
+    }
+
+    .cta__btns {
+        background-image: url("../images/TTC_HP_CTA_背景_PC.png");
+    }
+
+    .cta__btns>.cta__btns-block {
+        gap: 32px;
+    }
+
+    .cta__btns.section {
+        padding-top: 72px;
+        padding-bottom: 72px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 80px 204px 43px;
+    }
+
+    .footer__nav-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .footer .footer__nav-list {
+        border-bottom: unset;
+        padding: unset;
+        display: flex;
+        gap: 43px;
+        padding-right: 107px;
+        padding-left: 50px;
+    }
+
+    .footer__logos .logo__instagram {
+        position: absolute;
+        right: 0;
+        top: 0px;
+        width: 64px;
+    }
+
+    .footer__privary-wrapper {
+        padding-top: 124px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .footer__privary-wrapper .footer__copy {
+        padding-left: 48px;
+    }
+
+    .footer .footer__privary-list {
+        display: flex;
+        gap: 48px;
+        padding: unset;
+    }
+
+    .footer__logos .logo__ttc {
+        width: 100%;
+    }
+
+
+    /* CAUTION */
+    .notes {
+        padding: 0 450px;
+    }
+
+    .notes__group {
+        padding: 20px 0;
+    }
+
+    .contact .notes__group:last-child {
+        padding-bottom: 160px;
+    }
+
+    .contact .notes__main-title {
+        padding-top: 80px;
+        padding-bottom: 72px;
+    }
+
+    .notes__sub-title::before {
+        width: 16px;
+        height: 16px;
+    }
+
+
+    /* TICKET PAGE */
+    .ticket .ticket__wrap {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .ticket .ticket__wrap>figure {
+        max-width: 50%;
+    }
+
+    .ticket .sales_period-block {
+        max-width: 50%;
+        width: 100%;
+    }
+
+    .ticket__wrap .sales_period-block>.period__arina {
+        padding-top: 24px;
+    }
+
+    .ticket__wrap .sales_period-block>.period__arina::after {
+        top: 34px;
+    }
+
+    .ticket .period__btn {
+        padding-top: 40px;
+    }
+
+    .ticket.notes {
+        padding: 0;
+    }
+
+    .ticket .ticket__block {
+        padding: 0 450px;
+    }
+
+    .ticket .ticket__caution-block {
+        padding-top: 160px;
+        padding-left: 450px;
+        padding-right: 450px;
+    }
+
+    /* 注意事項ページ */
+    .notes>h2 {
+        padding-top: 80px;
+        padding-bottom: 72px;
+    }
+
+    .notes>.notes__group:last-child {
+        padding-bottom: 160px;
+    }
+
+    /* ARCHIVES ページ */
+    .archives {
+        padding-top: 72px;
+    }
+
+    .archives>figure>img {
+        max-width: 744px;
+        margin: 0 auto;
+    }
+
+    .archives>figure {
+        padding-bottom: 72px;
+    }
+
+    .archives .archives__list {
+        gap: 32px;
+        padding: 0 calc(450px - 32px);
+    }
+
+    .archives__list li:nth-child(4n + 1) {
+        width: calc(38% - 32px);
+        /* 32px = gap/2 */
+    }
+
+    .archives__list li:nth-child(4n + 2) {
+        width: calc(62% - 32px);
+    }
+
+    /* Hàng chẵn: 70% – 30% */
+    .archives__list li:nth-child(4n + 3) {
+        width: calc(62% - 32px);
+    }
+
+    .archives__list li:nth-child(4n + 4) {
+        width: calc(38% - 32px);
+    }
+}
